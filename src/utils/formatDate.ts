@@ -1,4 +1,3 @@
-// src/utils/formatDate.ts
 type DateStyle = 'long' | 'medium' | 'short' | 'compact';
 
 const dateStyles: Record<DateStyle, Intl.DateTimeFormatOptions> = {

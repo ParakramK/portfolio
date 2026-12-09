@@ -1,7 +1,7 @@
 # src/assets/images
 
 Drop images you want Astro to optimize here (resized, converted to webp/avif,
-lazy-loaded automatically) — a headshot for the About page, project covers,
+lazy-loaded automatically) - a headshot for the About page, project covers,
 an Open Graph image, etc.
 
 Reference them with the built-in `<Image />` component instead of a plain

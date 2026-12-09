@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import WorkRow from "@/components/WorkRow.astro";
+import { SITE } from "@/site.config";
+
+const allProjects = (
+  await getCollection("projects", ({ data }) => !data.draft)
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const professional = allProjects.filter(
+  (entry) => entry.data.category === "professional",
+);
+const independent = allProjects.filter(
+  (entry) => entry.data.category === "independent",
+);
+---
+
+<BaseLayout
+  title="Projects"
+  description={`Professional and independent projects by ${SITE.name}: ${SITE.experienceSummary}`}
+>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-20">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase">Projects</p>
+    <h1 class="font-display text-ink mt-3 max-w-xl text-3xl font-medium">
+      {professional.length} from work, {independent.length} on my own.
+    </h1>
+    <p class="text-ink-soft mt-4 max-w-xl">
+      The first two were built at {SITE.employer}. The other two are mine.
+    </p>
+
+    <div class="mt-10">
+      <div class="border-line mb-2 border-b pb-2">
+        <h2 class="font-mono text-xs tracking-[0.2em] uppercase">
+          Professional - built at {SITE.employer}
+        </h2>
+      </div>
+      <div>
+        {professional.map((entry) => (
+          <WorkRow entry={entry} />
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <div class="border-line mb-2 border-b pb-2">
+        <h2 class="font-mono text-xs tracking-[0.2em] uppercase">
+          Independent
+        </h2>
+      </div>
+      <div>
+        {independent.map((entry) => (
+          <WorkRow entry={entry} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

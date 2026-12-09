@@ -1,78 +1,133 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Button from '@/components/Button.astro';
-import WorkRow from '@/components/WorkRow.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
-import { SITE } from '@/site.config';
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import WorkRow from "@/components/WorkRow.astro";
+import { SITE, EXPERIENCE } from "@/site.config";
 
-const allWork = await getCollection('work', ({ data }) => !data.draft);
-const sorted = [...allWork].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const featured = sorted.filter((entry) => entry.data.featured);
-const rest = sorted.filter((entry) => !entry.data.featured);
-const selected = [...featured, ...rest].slice(0, 5);
+const allProjects = (
+  await getCollection("projects", ({ data }) => !data.draft)
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const selected = allProjects.filter((entry) => entry.data.featured).slice(0, 4);
+const current = EXPERIENCE[0];
+const social = SITE.social.filter(
+  (link) => link.visible !== false && link.href.length > 0,
+);
 ---
 
-<BaseLayout title={SITE.name}>
-  <section class="mx-auto max-w-3xl px-6 pt-16 pb-20 sm:pt-24">
-    <p class="text-ink-soft mb-6 inline-flex items-center gap-2 font-mono text-xs">
-      <span class="bg-signal h-1.5 w-1.5 rounded-full" aria-hidden="true"></span>
-      {SITE.status}
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-14 sm:pt-20">
+    {SITE.availability && (
+      <p class="text-ink-soft mb-6 font-mono text-xs">{SITE.availability}</p>
+    )}
+
+    <p class="font-mono text-xs tracking-[0.2em] uppercase">
+      Hi, I'm {SITE.displayName}.
     </p>
 
-    <h1 class="font-display text-ink max-w-2xl text-4xl leading-[1.1] font-medium sm:text-5xl">
-      {SITE.tagline}
+    <h1 class="font-display text-ink mt-4 max-w-2xl text-3xl leading-snug font-medium sm:text-4xl">
+      {SITE.intro}
     </h1>
 
-    <p class="text-ink-soft mt-6 max-w-md">
-      {SITE.role} — based on the work below, not a list of buzzwords.
+    <p class="text-ink-soft mt-5 max-w-xl">
+      {SITE.role} at {SITE.employer} - {SITE.location}.
+    </p>
+    <p class="text-ink-soft mt-2 max-w-xl">
+      {SITE.now}{" "}
+      <a href="/experience" class="text-ink underline underline-offset-4">
+        More on my work →
+      </a>
     </p>
 
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <Button href="/work" variant="solid">View the work →</Button>
-      <Button href="#contact" variant="ghost">Say hello</Button>
+    <div class="text-ink-soft mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+      {SITE.email && (
+        <a href={`mailto:${SITE.email}`} class="hover:text-ink">
+          Email
+        </a>
+      )}
+      {social.map((link) => (
+        <a href={link.href} class="hover:text-ink">
+          {link.label}
+        </a>
+      ))}
+      {SITE.resumeUrl && (
+        <a href={SITE.resumeUrl} class="hover:text-ink">
+          Résumé
+        </a>
+      )}
     </div>
   </section>
 
-  <section id="work" class="mx-auto max-w-3xl px-6 pb-20">
-    <SectionHeading eyebrow="Selected work" count={allWork.length} />
+  <section id="projects" class="mx-auto max-w-3xl px-6 pb-14">
+    <div class="border-line mb-2 border-b pb-2">
+      <h2 class="font-mono text-xs tracking-[0.2em] uppercase">
+        Selected work
+      </h2>
+    </div>
     <div>
-      {selected.map((entry) => <WorkRow entry={entry} />)}
+      {selected.map((entry) => (
+        <WorkRow entry={entry} />
+      ))}
     </div>
-    {
-      allWork.length > selected.length && (
-        <div class="mt-6">
-          <a
-            href="/work"
-            class="text-ink-soft hover:text-signal font-mono text-xs transition-colors"
-          >
-            View all {allWork.length} projects →
+    <p class="mt-4 font-mono text-xs">
+      <a href="/projects" class="text-ink-soft hover:text-ink">
+        All projects →
+      </a>
+    </p>
+  </section>
+
+  <section id="experience" class="mx-auto max-w-3xl px-6 pb-14">
+    <div class="border-line mb-2 border-b pb-2">
+      <h2 class="font-mono text-xs tracking-[0.2em] uppercase">Work</h2>
+    </div>
+    {current && (
+      <div class="py-4">
+        <p class="font-display text-ink text-lg">
+          {current.role}, {current.company}
+        </p>
+        <p class="text-ink-soft mt-1 font-mono text-xs">{current.period}</p>
+        <p class="text-ink-soft mt-3 max-w-xl text-sm">{current.summary}</p>
+        <p class="mt-3 font-mono text-xs">
+          <a href="/experience" class="text-ink-soft hover:text-ink">
+            Full experience →
           </a>
-        </div>
-      )
-    }
+        </p>
+      </div>
+    )}
   </section>
 
-  <section id="about" class="mx-auto max-w-3xl px-6 pb-20">
-    <SectionHeading eyebrow="About" />
-    <p class="text-ink-soft max-w-xl">
-      {SITE.description}
-    </p>
-    <a href="/about" class="text-signal mt-4 inline-block font-mono text-xs hover:underline">
-      More about how I work →
-    </a>
-  </section>
-
-  <section id="contact" class="mx-auto max-w-3xl px-6 pb-24">
-    <SectionHeading eyebrow="Let's talk" />
-    <p class="font-display text-ink max-w-lg text-2xl sm:text-3xl">
-      Have something worth building?
-    </p>
-    <a
-      href={`mailto:${SITE.email}`}
-      class="text-signal mt-4 inline-flex items-center gap-2 font-mono hover:underline"
-    >
-      {SITE.email}
-    </a>
+  <section id="contact" class="mx-auto max-w-3xl px-6 pb-20">
+    <div class="border-line mb-2 border-b pb-2">
+      <h2 class="font-mono text-xs tracking-[0.2em] uppercase">Contact</h2>
+    </div>
+    <div class="py-4">
+      <p class="text-ink-soft max-w-xl text-sm">
+        The fastest way to reach me is email.
+        {SITE.blogUrl && (
+          <>
+            {" "}
+            I also write occasionally -{" "}
+            <a
+              href={SITE.blogUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink underline underline-offset-4"
+            >
+              blog ↗
+            </a>
+            .
+          </>
+        )}
+      </p>
+      {SITE.email && (
+        <p class="mt-3 font-mono text-sm">
+          <a
+            href={`mailto:${SITE.email}`}
+            class="text-ink underline underline-offset-4"
+          >
+            {SITE.email}
+          </a>
+        </p>
+      )}
+    </div>
   </section>
 </BaseLayout>

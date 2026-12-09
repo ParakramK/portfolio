@@ -1,0 +1,71 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatDate } from "@/utils/formatDate";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("projects", ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"projects">;
+}
+
+const { entry } = Astro.props;
+const { title, summary, role, date, url, repo, client, category } = entry.data;
+const { Content } = await render(entry);
+const kind =
+  category === "professional" ? "Professional work" : "Independent project";
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-20">
+    <a href="/projects" class="text-ink-soft font-mono text-xs hover:text-ink">
+      ← All projects
+    </a>
+
+    <p class="mt-8 font-mono text-xs tracking-[0.2em] uppercase">{kind}</p>
+    <h1 class="font-display text-ink mt-2 max-w-2xl text-3xl font-medium">
+      {title}
+    </h1>
+    <p class="text-ink-soft mt-3 max-w-2xl">{summary}</p>
+
+    <dl class="border-line text-ink-soft mt-6 flex flex-wrap gap-x-8 gap-y-2 border-y py-4 font-mono text-xs">
+      <div>
+        <dt class="inline">Role -</dt>
+        <dd class="inline">{role}</dd>
+      </div>
+      {client && (
+        <div>
+          <dt class="inline">Client - </dt>
+          <dd class="inline">{client}</dd>
+        </div>
+      )}
+      <div>
+        <dt class="inline">Date -</dt>
+        <dd class="inline">{formatDate(date)}</dd>
+      </div>
+    </dl>
+
+    <div class="prose prose-sm sm:prose-base mt-10 max-w-2xl">
+      <Content />
+    </div>
+
+    <div class="text-ink-soft mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
+      {url && (
+        <a href={url} class="hover:text-ink">
+          Visit live →
+        </a>
+      )}
+      {repo && (
+        <a href={repo} class="hover:text-ink">
+          Source →
+        </a>
+      )}
+    </div>
+  </article>
+</BaseLayout>

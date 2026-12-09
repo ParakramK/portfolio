@@ -1,0 +1,61 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE, EXPERIENCE } from "@/site.config";
+---
+
+<BaseLayout
+  title="Experience"
+  description={`${SITE.name} - ${SITE.role} at ${SITE.employer}. ${SITE.experienceSummary}`}
+>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-20">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase">Experience</p>
+
+    <h1 class="font-display text-ink mt-3 max-w-xl text-3xl font-medium">
+      I work on backend systems at {SITE.employer}.
+    </h1>
+
+    <div class="mt-10 space-y-10">
+      {EXPERIENCE.map((job) => (
+        <article class="border-line border-b pb-10">
+          <p class="font-display text-ink text-xl">
+            {job.role}, {job.company}
+          </p>
+          <p class="text-ink-soft mt-1 font-mono text-xs">
+            {job.period}
+            {job.location ? ` · ${job.location}` : ""}
+          </p>
+          <p class="text-ink-soft mt-4 max-w-2xl">{job.summary}</p>
+          <ul class="mt-4 max-w-2xl list-disc space-y-2 pl-5">
+            {job.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="prose prose-sm sm:prose-base mt-10 max-w-2xl">
+      <h2>ERP and legacy integration</h2>
+      <p>
+        Separate from any single client project: I build custom backend APIs
+        that connect ERP systems with existing legacy applications - SAP
+        Business One integrations and backend work against SAP HANA databases.
+        SAP HANA database work and SAP Business One Service Layer / API
+        integrations are different kinds of tasks, not one pattern.
+      </p>
+      <p>
+        Detail on the two main client systems lives in the case studies:
+        <a href="/projects/document-intelligence">Document Intelligence</a> and
+        <a href="/projects/gatepass-weighbridge">Gatepass / Weighbridge</a>.
+      </p>
+    </div>
+
+    {SITE.email && (
+      <p class="mt-10 font-mono text-xs">
+        <a href={`mailto:${SITE.email}`} class="text-ink-soft hover:text-ink">
+          {SITE.email} →
+        </a>
+      </p>
+    )}
+  </section>
+</BaseLayout>

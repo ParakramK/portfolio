@@ -1,0 +1,66 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE } from "@/site.config";
+
+const social = SITE.social.filter(
+  (link) => link.visible !== false && link.href.length > 0,
+);
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Contact ${SITE.name} - ${SITE.role} in ${SITE.location}.`}
+>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-20">
+    <p class="font-mono text-xs tracking-[0.2em] uppercase">Contact</p>
+
+    <h1 class="font-display text-ink mt-3 max-w-xl text-3xl font-medium">
+      Get in touch.
+    </h1>
+
+    <p class="text-ink-soft mt-4 max-w-xl">
+      I'm a backend developer in {SITE.location}, at {SITE.employer}. Email is
+      the fastest way to reach me - I read everything.
+    </p>
+
+    <dl class="text-ink-soft mt-8 max-w-xl space-y-3 border-t border-line pt-6 font-mono text-xs">
+      {SITE.email && (
+        <div class="flex gap-4">
+          <dt class="w-20 shrink-0 tracking-[0.2em] uppercase">Email</dt>
+          <dd>
+            <a
+              href={`mailto:${SITE.email}`}
+              class="text-ink underline underline-offset-4"
+            >
+              {SITE.email}
+            </a>
+          </dd>
+        </div>
+      )}
+      {social.map((link) => (
+        <div class="flex gap-4">
+          <dt class="w-20 shrink-0 tracking-[0.2em] uppercase">{link.label}</dt>
+          <dd>
+            <a href={link.href} class="hover:text-ink">
+              {link.href}
+            </a>
+          </dd>
+        </div>
+      ))}
+      {SITE.resumeUrl && (
+        <div class="flex gap-4">
+          <dt class="w-20 shrink-0 tracking-[0.2em] uppercase">Résumé</dt>
+          <dd>
+            <a href={SITE.resumeUrl} class="hover:text-ink">
+              {SITE.resumeUrl}
+            </a>
+          </dd>
+        </div>
+      )}
+      <div class="flex gap-4">
+        <dt class="w-20 shrink-0 tracking-[0.2em] uppercase">Location</dt>
+        <dd>{SITE.location}</dd>
+      </div>
+    </dl>
+  </section>
+</BaseLayout>

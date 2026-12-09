@@ -1,25 +1,20 @@
 {
-  "name": "portfolio-starter",
+  "name": "portfolio",
   "type": "module",
   "version": "1.0.0",
   "private": false,
-  "description": "A minimal, professional portfolio starter for Astro — TypeScript, Tailwind CSS v4, Content Collections, dark mode, and full SEO, with no unnecessary dependencies.",
+  "description": "A minimal, professional portfolio starter for Astro - TypeScript, Tailwind CSS v4, Content Collections, dark mode, and full SEO, with no unnecessary dependencies.",
   "keywords": [
     "astro",
-    "astro-theme",
-    "astro-template",
-    "portfolio",
-    "tailwindcss",
-    "typescript",
-    "starter"
+    "portfolio"
   ],
   "license": "MIT",
-  "author": "Bracozs",
+  "author": "Parakram Kharel",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/portfolio-starter"
+    "url": "https://github.com/parakramk/portfolio"
   },
-  "homepage": "https://github.com/your-username/portfolio-starter",
+  "homepage": "https://github.com/parakramk/portfolio",
   "engines": {
     "node": ">=22.0.0"
   },
