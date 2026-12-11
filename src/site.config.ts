@@ -72,7 +72,7 @@ export const SITE: SiteConfig = {
   profileImage: '',
   profileImageAlt: '',
   showProfileImage: false,
-  email: '',
+  email: 'parakramkharel@gmail.com',
   resumeUrl: '',
   blogUrl: '', // TODO: set to real blog URL, e.g. 'https://blog.example.com'
   url: 'https://parakram.me',
@@ -91,6 +91,7 @@ export const SITE: SiteConfig = {
   social: [
     { label: 'GitHub', href: 'https://github.com/ParakramK' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/parakramkharel' },
+    { label: 'BlueSky', href: 'https://bsky.app/profile/parakram.me' },
   ],
 };
 
@@ -120,7 +121,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
   {
     company: 'Shiv Automation',
     role: 'Backend Developer',
-    period: 'June 2025 – Present',
+    period: 'June 2025 - Present',
     startDate: '2025-06',
     location: 'Nepal',
     summary:
