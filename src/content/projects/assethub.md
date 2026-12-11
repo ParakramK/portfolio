@@ -1,9 +1,9 @@
 ---
 title: AssetHub
-summary: IT asset management - devices, SIMs, servers, domains, and employees with role-based access, credential vault, and audit logging.
-role: Independent Project
+summary: IT asset management for devices, SIMs, servers, domains, and employees, with role-based access, a credential vault, audit logging, and a Windows Server deployment using FrankenPHP and SQLite.
+role: Solo Developer
 date: 2025-05-20
-tags: [Laravel, PHP, React, TypeScript, Tailwind CSS, MySQL]
+tags: [Laravel, PHP, React, TypeScript, Tailwind CSS, SQLite, FrankenPHP]
 category: independent
 repo: https://github.com/ParakramK/AssetHub
 featured: true
@@ -11,7 +11,7 @@ featured: true
 
 ## Overview
 
-AssetHub is a central hub for IT assets - devices, SIM cards, servers, domains, and employees - originally built for the SaurabhGroup IT team. It tracks the full asset lifecycle (assign, return, history) with permission-gated access and automatic audit logging.
+AssetHub is a central hub for IT assets - devices, SIM cards, servers, domains, and employees. It tracks the full asset lifecycle (assign, return, history) with permission-gated access and automatic audit logging.
 
 ## Problem and requirements
 
@@ -24,7 +24,7 @@ IT teams lose track of who holds what: laptops, SIMs, server credentials, and do
 
 ## My contribution
 
-Independent design and implementation - backend, frontend, permissions model, and audit logging (see [repository](https://github.com/ParakramK/AssetHub)).
+Solo design, implementation, and deployment setup - backend, frontend, permissions model, audit logging, and Windows Server deployment (see [repository](https://github.com/ParakramK/AssetHub)).
 
 ## Technical implementation
 
@@ -33,7 +33,8 @@ Independent design and implementation - backend, frontend, permissions model, an
 - **AuthZ:** `spatie/laravel-permission`, enforced per route (`permission:*` middleware - see `routes/web.php`).
 - **Credentials vault:** server credentials and SSH keys stored server-side, revealed on demand only with the right permission.
 - **Audit logs:** automatic model auditing via an `Auditable` trait, with view / prune / delete controls.
-- **Database:** SQLite by default for local dev; MySQL/Postgres supported.
+- **Database:** SQLite.
+- **Deployment:** Windows Server using FrankenPHP with SQLite.
 
 ## Architecture and important decisions
 
@@ -49,3 +50,4 @@ Independent design and implementation - backend, frontend, permissions model, an
 ## Results
 
 - Working system with Pest feature + unit tests, Pint style checks, and documented local setup (`composer install` / `pnpm install` / `migrate --seed`).
+- Deployment set up on Windows Server using FrankenPHP and SQLite.

@@ -1,18 +1,20 @@
 ---
-title: Gatepass / Weighbridge System
-summary: Gate entry and weighbridge operations systems built for two clients, with backend development and MySQL query optimization.
+title: Gatepass / Weighbridge
+summary: One gatepass/weighbridge application deployed for two clients, covering gate entry, weighment capture, operational reporting, and MySQL query performance optimization.
 role: Backend Developer
 date: 2025-08-15
-tags: [Python, FastAPI, MySQL, Backend APIs]
+tags: [MySQL, Backend Development]
 category: professional
 featured: true
 ---
 
 ## Business context
 
-Gate operations record which vehicles and materials enter, weigh, and leave a site. Management calls these systems Gatepass; the people who use them day-to-day call them Weighbridge. Either way, the ledger has to be correct during busy operating hours - a missed or duplicated entry corrupts inventory and billing downstream.
+Gate operations record which vehicles and materials enter, weigh, and leave a site. The ledger has to be correct during busy operating hours - a missed or duplicated entry corrupts inventory and billing downstream.
 
-I built Gatepass systems for **two different clients** at Shiv Automation. Client names are withheld. The two implementations shared the same problem domain but are not assumed to have identical requirements or architecture.
+I developed this application at Shiv Automation, and the same application was deployed for two different clients.
+
+More technically oriented users call it Gatepass. Day-to-day users call it Weighbridge because it replaced the existing weighbridge application they were already familiar with. Gatepass and Weighbridge are two names for the same application, not separate products.
 
 ## Gatepass / Weighbridge workflows
 
@@ -20,18 +22,16 @@ The system records gate movements and links weighbridge captures to the correct 
 
 ## Implementation and backend development
 
-Built the backend behind entry logging, weighment capture, and operational reporting across both client deployments.
+Built the backend behind entry logging, weighment capture, and operational reporting for the shared application deployed at both clients.
 
 ## MySQL performance optimization
 
-MySQL query performance work was an engineering contribution **within** these systems, not a separate project:
+MySQL query performance work was part of this application:
 
 - Investigated slow database queries reported against operational and reporting views.
 - Identified performance bottlenecks in query and access patterns as historical records accumulated.
 - Improved MySQL query performance while maintaining correctness of gate and weighment records.
 - Weighed database access patterns against application response times so reporting views stayed usable in daily operations.
-
-No specific queries, execution plans, timings, or percentage improvements are claimed - those figures are unverified.
 
 ## Challenges and engineering decisions
 
@@ -41,9 +41,9 @@ No specific queries, execution plans, timings, or percentage improvements are cl
 
 ## My contribution
 
-- Delivered gatepass/weighbridge systems for two clients by implementing backend workflows, entry and weighment handling, and operational reporting.
+- Developed the gatepass/weighbridge application deployed for two clients, including backend workflows, entry and weighment handling, and operational reporting.
 - Improved MySQL query performance within the operational system by investigating slow queries and addressing bottlenecks in query and access patterns.
 
 ## Results
 
-Results beyond the delivered deployments are unverified and therefore not claimed here.
+Deployed for two clients.

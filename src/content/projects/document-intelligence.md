@@ -1,7 +1,7 @@
 ---
 title: Document Intelligence - Invoice Processing
 summary: Enterprise invoice extraction with OCR and Mistral Vision, feeding SAP Business One Purchase Receipt workflows for Sarbottam Steels.
-role: Team Lead, Backend & AI Engineering
+role: Team Lead / Backend & AI Engineering
 date: 2025-11-01
 tags: [Python, FastAPI, OCR, Mistral Vision, PostgreSQL, SAP Business One]
 category: professional
@@ -69,7 +69,7 @@ Verified records sync into SAP Business One Purchase Receipt flows, mapping extr
 
 ## Challenges with handwriting and inconsistent layouts
 
-Extracting structured fields from scanned documents with mixed print and handwriting is inherently noisy: character confusion, inconsistent layouts across suppliers, and stamps overlapping line items. No claim of perfect extraction is made - the review step and audit trail exist precisely because errors are expected on this kind of input.
+Extracting structured fields from scanned documents with mixed print and handwriting is inherently noisy: character confusion, inconsistent layouts across suppliers, and stamps overlapping line items. The review step and audit trail exist because errors are expected on this kind of input.
 
 ## My technical contribution and team leadership
 
@@ -77,8 +77,7 @@ Extracting structured fields from scanned documents with mixed print and handwri
 - Built the document-processing workflow by combining OCR with Mistral Vision extraction, a human review step, and SAP Business One Purchase Receipt sync.
 - Clarified business requirements directly with the client and iterated on extraction output against real invoices.
 
-## Processing volume and known results
+## Processing volume
 
-- Processes approximately 50–60 invoices per day in production.
-- Implemented and tested against approximately 2,000 printed/scanned invoices, with a tested potential capacity of approximately 200 documents per day. Actual daily volume and potential capacity are distinct figures - one is current use, the other is tested headroom.
-- No accuracy percentages or time-savings figures are claimed.
+- In production use at roughly 50–60 invoices per day.
+- Built and tested against roughly 2,000 printed and scanned invoices, with headroom tested to about 200 documents per day.

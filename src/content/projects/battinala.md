@@ -1,9 +1,9 @@
 ---
 title: Battinala
-summary: Citizen-to-authority issue reporting - mobile app and admin dashboard with Gemini-assisted triage and location-aware reports.
-role: Independent Project
+summary: Citizen-to-authority reporting for electricity and drainage/water issues, with mobile photo/GPS reports, a React admin dashboard, Gemini image checks, and multi-signal duplicate detection.
+role: Backend Developer
 date: 2026-04-10
-tags: [Python, PostgreSQL, pgvector, Gemini API]
+tags: [Python, PostgreSQL, React, Gemini API, pgvector]
 category: independent
 repo: https://github.com/BattiNala
 featured: true
@@ -11,9 +11,9 @@ featured: true
 
 ## Overview
 
-Battinala is a citizen-to-authority gateway for reporting unmanaged electricity and sewage issues. Citizens submit reports with photos and GPS coordinates from a mobile app; authorities triage and resolve them from an admin dashboard.
+Battinala is a citizen-to-authority gateway for reporting electricity and drainage/water issues. Citizens submit reports with photos and GPS coordinates from a mobile app; authorities triage and resolve them from an admin dashboard.
 
-The project is developed under the [BattiNala GitHub organization](https://github.com/BattiNala), which publicly lists three repositories: `backend` (Python), `mobile-app` (Dart), and `admin-dashboard` (JavaScript).
+The project is split across three repositories under the [BattiNala GitHub organization](https://github.com/BattiNala): `backend` (Python), `mobile-app` (Dart), and `admin-dashboard` (JavaScript).
 
 ## Problem and requirements
 
@@ -29,19 +29,25 @@ Battinala needed:
 
 The same broken transformer or blocked drain gets reported by many citizens, each with different wording, photos, and GPS readings. Without similarity matching, every report becomes its own ticket and the authority sees noise instead of one issue with many confirmations. Grouping near-duplicate reports - by what was reported and where - keeps issue tracking coherent: one underlying problem, one thread, many witnesses.
 
+## My contribution
+
+- Developed backend functionality.
+- Built the admin dashboard using React.
+- Set up CI for the mobile application to build APKs.
+- Integrated Gemini image classification to check uploaded images.
+- Integrated Gemini embeddings and built the duplicate-detection workflow.
+
 ## Technical approach
 
-- **Mobile app:** photo and GPS-capture reporting flow.
-- **Admin dashboard:** review queue and issue management.
-- **Gemini API integration:** assisting report understanding and triage.
-- **pgvector:** semantic similarity over issue-report embeddings so repeat reports of the same problem can be grouped rather than tracked as separate issues.
+- **Mobile app:** photo and GPS-capture reporting flow. CI builds APKs for the mobile application.
+- **Admin dashboard:** React-based review queue and issue management.
+- **Image relevance check:** Gemini image classification checks uploaded images so unrelated or random images are not submitted as issue reports. This is separate from duplicate detection.
+- **Embeddings:** Gemini embeddings are stored and searched using pgvector.
 - **GPS coordinates:** location-aware reporting, so similarity combines *what* was reported with *where*.
 
-## Scope note
-
-Repository internals beyond the public organization listing have not been independently verified here, so implementation specifics (frameworks, auth, deployment) are not claimed. No production deployment, user counts, or accuracy figures are stated.
+Duplicate detection combines geographic location, perceptual hashing (pHash), ORB feature matching, and cosine similarity between Gemini embeddings. The signals are not interchangeable: location describes where a report was made, pHash provides a compact overall fingerprint of an image, ORB compares local image features, and cosine similarity compares the Gemini embeddings.
 
 ## Challenges
 
-- Duplicate detection is genuinely hard: two photos of the same broken transformer from different angles and distances should match, while two different potholes on the same street should not.
-- GPS accuracy on low-end devices and vague civic categories make both AI-assisted triage and vector search noisier than a demo suggests.
+- Duplicate detection is genuinely hard: two photos of the same broken transformer or blocked drain from different angles and distances should match, while two different nearby faults should not.
+- GPS accuracy on low-end devices and imprecise reports make location-based grouping less reliable.

@@ -13,6 +13,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# local content questions
+/ques.md
+
 # environment variables
 .env
 .env.production
