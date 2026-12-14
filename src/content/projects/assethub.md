@@ -49,5 +49,5 @@ Solo design, implementation, and deployment setup - backend, frontend, permissio
 
 ## Results
 
-- Working system with Pest feature + unit tests, Pint style checks, and documented local setup (`composer install` / `pnpm install` / `migrate --seed`).
+- Includes Pest feature and unit tests, Pint style checks, and documented local setup (`composer install` / `pnpm install` / `migrate --seed`).
 - Deployment set up on Windows Server using FrankenPHP and SQLite.

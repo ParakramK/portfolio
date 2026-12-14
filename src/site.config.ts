@@ -17,14 +17,27 @@ export interface SkillGroup {
   visible?: boolean;
 }
 
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
 export interface ExperienceEntry {
   company: string;
   role: string;
   period: string;
   startDate?: string;
   location?: string;
+  employmentType?: string;
   summary: string;
   highlights: string[];
+  projectLinks?: ProjectLink[];
+}
+
+export interface EducationEntry {
+  degree: string;
+  institution: string;
+  status: string;
 }
 
 export interface SiteConfig {
@@ -32,6 +45,7 @@ export interface SiteConfig {
   displayName: string;
   role: string;
   intro: string;
+  introDetail: string;
   bio: string[];
   location: string;
   profileImage: string;
@@ -54,19 +68,17 @@ export interface SiteConfig {
   social: SocialLink[];
 }
 
-// TODO: fill in email, resumeUrl, blogUrl, url, ogImage, and LinkedIn href.
 // Empty email / resumeUrl / blogUrl / availability render nothing - no broken links.
 export const SITE: SiteConfig = {
   name: 'Parakram Kharel',
   displayName: 'Parakram',
   role: 'Backend Developer',
-  intro:
-    'I build backend systems, integrate AI into practical workflows, and work on software that needs to be reliable and maintainable.',
+  intro: 'Backend developer working with Python, Go, and AI.',
+  introDetail:
+    'I build backend systems, connect existing software, and develop practical applications.',
   bio: [
-    'I work on backend APIs, AI-powered automation, and enterprise system integration - software where reliability and maintainability matter more than novelty.',
-    'Most of my work sits between traditional backend engineering and practical AI: document-processing pipelines, LLM integrations that have to behave inside real business workflows, and custom APIs connecting ERP systems like SAP Business One - including backend work against SAP HANA databases - with legacy applications, where the existing system of record stays the source of truth.',
-    'On the data side I work across PostgreSQL, MySQL, MongoDB, and Redis: designing schemas, investigating slow queries, and keeping queries and indexes in reasonable shape.',
-    'Outside client work I build independent projects end to end - civic issue reporting and IT asset management.',
+    'I work on backend systems, system integrations, and practical AI applications. I care about writing software that is reliable, maintainable, and useful.',
+    'Outside professional work, I build independent projects to explore ideas and solve problems in different areas.',
   ],
   location: 'Kathmandu, Nepal',
   profileImage: '',
@@ -74,23 +86,23 @@ export const SITE: SiteConfig = {
   showProfileImage: false,
   email: 'parakramkharel@gmail.com',
   resumeUrl: '',
-  blogUrl: '', // TODO: set to real blog URL, e.g. 'https://blog.example.com'
+  blogUrl: '',
   url: 'https://parakram.me',
   description:
-    'Portfolio of Parakram Kharel - Backend Developer in Kathmandu with ~2 years of experience across backend APIs, AI engineering, database design, and enterprise system integration.',
+    'Portfolio of Parakram Kharel - Backend Developer in Kathmandu working on backend systems, enterprise integration, and practical AI applications.',
   favicon: '/favicon.svg',
-  ogImage: '/og-image.png', // TODO: replace with a real 1200×630 image
+  ogImage: '/og-image.png',
   employer: 'Shiv Automation',
   jobTitle: 'Backend Developer',
   startDate: '2025-06',
   experienceSummary:
-    'Custom software development, backend APIs, AI-powered automation, and enterprise system integration.',
+    'Backend engineering, ERP and legacy-system integration, AI-powered automation, and independent software development.',
   availability: '',
   now: 'Currently: invoice-processing automation and ERP integrations at Shiv Automation.',
   locale: 'en',
   social: [
     { label: 'GitHub', href: 'https://github.com/ParakramK' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/parakramkharel' },
+    { label: 'LinkedIn', href: 'https://linkedin.com/in/parakramkharel' },
     { label: 'BlueSky', href: 'https://bsky.app/profile/parakram.me' },
   ],
 };
@@ -123,14 +135,45 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: 'Backend Developer',
     period: 'June 2025 - Present',
     startDate: '2025-06',
-    location: 'Nepal',
+    location: 'Kathmandu, Nepal',
+    employmentType: 'Full-time',
     summary:
-      'Custom software development, backend APIs, AI-powered automation, and enterprise system integration.',
+      'Backend development and enterprise integration. I lead the DocAI implementation team, coordinate directly with clients, and support teammates through implementation.',
     highlights: [
-      'Led an invoice-processing system for Sarbottam Steels handling ~50-60 documents per day, by coordinating client requirements, guiding implementation, and building OCR and Mistral Vision extraction integrated with SAP Business One.',
-      'Delivered gatepass/weighbridge systems for two clients by implementing backend workflows and improving MySQL query performance within the operational system.',
-      'Built custom backend APIs connecting ERP systems (SAP Business One, SAP HANA) with legacy applications by developing integration workflows across differing data structures and interfaces.',
-      'Built backend APIs in Python and Go for enterprise applications, automation, and system integration.',
+      'Built backend APIs and services in Python and Go for enterprise applications, automation, and system integration.',
+      'Worked on AI-powered document intelligence and invoice-processing automation, including OCR and Mistral Vision extraction with human review before records reach SAP.',
+      'Integrated legacy applications with enterprise systems including SAP Business One and SAP HANA, and continued gatepass/weighbridge work after Saurabh Group became a client.',
+      'Optimized MySQL queries over more than 1.35 million records, reducing execution time from 3.66 seconds to 5.38 milliseconds.',
     ],
+    projectLinks: [
+      { label: 'Document Intelligence', href: '/projects/document-intelligence' },
+      { label: 'Gatepass / Weighbridge', href: '/projects/gatepass-weighbridge' },
+    ],
+  },
+  {
+    company: 'Saurabh Group',
+    role: 'Junior Software Developer',
+    period: 'June 2024 - June 2025',
+    startDate: '2024-06',
+    location: 'Kathmandu, Nepal',
+    employmentType: 'Full-time',
+    summary:
+      'Built internal business software - purchase requisitions, gate operations, and ERP modules - using PHP, Python, and Laravel.',
+    highlights: [
+      'Developed a Purchase Requisition System for Sarbottam Steels using PHP, Python, and SAP Service Layer.',
+      'Built the gatepass and weighbridge workflows for Sarbottam Steels and Laxmi Steels; development continued at Shiv Automation after Saurabh Group became a client.',
+      'Worked on Flow ERP implementing customer document approval, task management, and insurance modules in Laravel/PHP.',
+    ],
+    projectLinks: [
+      { label: 'Gatepass / Weighbridge', href: '/projects/gatepass-weighbridge' },
+    ],
+  },
+];
+
+export const EDUCATION: EducationEntry[] = [
+  {
+    degree: 'Bachelor of Science in Computer Science and Information Technology',
+    institution: 'Tribhuvan University',
+    status: 'Final-year student - eighth-semester examination pending',
   },
 ];

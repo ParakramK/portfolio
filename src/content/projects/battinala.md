@@ -1,6 +1,6 @@
 ---
 title: Battinala
-summary: Citizen-to-authority reporting for electricity and drainage/water issues, with mobile photo/GPS reports, a React admin dashboard, Gemini image checks, and multi-signal duplicate detection.
+summary: Citizen-to-authority reporting for electricity and drainage/water issues, with a React admin dashboard, Gemini image checks, and multi-signal duplicate detection.
 role: Backend Developer
 date: 2026-04-10
 tags: [Python, PostgreSQL, React, Gemini API, pgvector]
@@ -17,7 +17,7 @@ The project is split across three repositories under the [BattiNala GitHub organ
 
 ## Problem and requirements
 
-Civic issues like broken street lights, exposed wiring, and blocked sewage are easy to see and hard to report: no clear channel, no location precision, and duplicate reports for the same problem from different people.
+Civic issues like an electrical fault or a blocked drain are easy to see and hard to report: no clear channel, no location precision, and duplicate reports for the same problem from different people. The supported issue types are electricity and drainage/water.
 
 Battinala needed:
 
@@ -27,19 +27,20 @@ Battinala needed:
 
 ## Why duplicate detection matters
 
-The same broken transformer or blocked drain gets reported by many citizens, each with different wording, photos, and GPS readings. Without similarity matching, every report becomes its own ticket and the authority sees noise instead of one issue with many confirmations. Grouping near-duplicate reports - by what was reported and where - keeps issue tracking coherent: one underlying problem, one thread, many witnesses.
+The same faulty transformer or blocked drain gets reported by many citizens, each with different wording, photos, and GPS readings. Without similarity matching, every report becomes its own ticket and the authority sees noise instead of one issue with many confirmations. Grouping near-duplicate reports - by what was reported and where - keeps issue tracking coherent: one underlying problem, one thread, many witnesses.
 
 ## My contribution
 
-- Developed backend functionality.
-- Built the admin dashboard using React.
-- Set up CI for the mobile application to build APKs.
+My work was on the backend, the admin dashboard, and the mobile build pipeline - not the mobile app itself, which lives in its own repository.
+
+- Developed backend functionality in the Python service.
+- Built the admin dashboard using React for reviewing and managing issues.
+- Set up CI to build the mobile APKs.
 - Integrated Gemini image classification to check uploaded images.
 - Integrated Gemini embeddings and built the duplicate-detection workflow.
 
 ## Technical approach
 
-- **Mobile app:** photo and GPS-capture reporting flow. CI builds APKs for the mobile application.
 - **Admin dashboard:** React-based review queue and issue management.
 - **Image relevance check:** Gemini image classification checks uploaded images so unrelated or random images are not submitted as issue reports. This is separate from duplicate detection.
 - **Embeddings:** Gemini embeddings are stored and searched using pgvector.
@@ -49,5 +50,9 @@ Duplicate detection combines geographic location, perceptual hashing (pHash), OR
 
 ## Challenges
 
-- Duplicate detection is genuinely hard: two photos of the same broken transformer or blocked drain from different angles and distances should match, while two different nearby faults should not.
+- Duplicate detection is genuinely hard: two photos of the same faulty transformer or blocked drain from different angles and distances should match, while two different nearby faults should not.
 - GPS accuracy on low-end devices and imprecise reports make location-based grouping less reliable.
+
+## Outcome
+
+The backend, React admin dashboard, image-relevance check, and multi-signal duplicate detection are implemented across the project's repositories. I have not published accuracy figures because none were measured under controlled conditions.

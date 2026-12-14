@@ -11,7 +11,7 @@ import { SITE, EXPERIENCE } from "@/site.config";
     <p class="font-mono text-xs tracking-[0.2em] uppercase">Experience</p>
 
     <h1 class="font-display text-ink mt-3 max-w-xl text-3xl font-medium">
-      I work on backend systems at {SITE.employer}.
+      Backend development since June 2024.
     </h1>
 
     <div class="mt-10 space-y-10">
@@ -23,6 +23,7 @@ import { SITE, EXPERIENCE } from "@/site.config";
           <p class="text-ink-soft mt-1 font-mono text-xs">
             {job.period}
             {job.location ? ` · ${job.location}` : ""}
+            {job.employmentType ? ` · ${job.employmentType}` : ""}
           </p>
           <p class="text-ink-soft mt-4 max-w-2xl">{job.summary}</p>
           <ul class="mt-4 max-w-2xl list-disc space-y-2 pl-5">
@@ -30,6 +31,19 @@ import { SITE, EXPERIENCE } from "@/site.config";
               <li>{item}</li>
             ))}
           </ul>
+          {job.projectLinks && job.projectLinks.length > 0 && (
+            <p class="text-ink-soft mt-4 font-mono text-xs">
+              Related:{" "}
+              {job.projectLinks.map((link, index) => (
+                <>
+                  {index > 0 && " · "}
+                  <a href={link.href} class="text-ink hover:underline">
+                    {link.label}
+                  </a>
+                </>
+              ))}
+            </p>
+          )}
         </article>
       ))}
     </div>

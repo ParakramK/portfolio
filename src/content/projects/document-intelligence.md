@@ -42,7 +42,7 @@ Scanned invoices move through a staged pipeline - ingest, extraction, human revi
   </g>
 </svg>
 
-Each stage is independently inspectable: the original scan is retained, the extracted fields are reviewable, and only verified records flow into SAP.
+Each stage is kept inspectable: the original scan is retained, the extracted fields are reviewable, and only verified records flow into SAP. Queued processing keeps extraction off the request path, and a PostgreSQL-backed store holds the extracted fields and review state.
 
 ## OCR and vision-based extraction
 
@@ -71,13 +71,14 @@ Verified records sync into SAP Business One Purchase Receipt flows, mapping extr
 
 Extracting structured fields from scanned documents with mixed print and handwriting is inherently noisy: character confusion, inconsistent layouts across suppliers, and stamps overlapping line items. The review step and audit trail exist because errors are expected on this kind of input.
 
-## My technical contribution and team leadership
+## My contribution
 
-- Led implementation of an enterprise invoice-processing solution for Sarbottam Steels by coordinating client requirements, guiding team members, and contributing to the AI and SAP integration work.
-- Built the document-processing workflow by combining OCR with Mistral Vision extraction, a human review step, and SAP Business One Purchase Receipt sync.
-- Clarified business requirements directly with the client and iterated on extraction output against real invoices.
+I led the DocAI implementation for Sarbottam Steels - coordinating client requirements and guiding teammates through implementation - while contributing to the backend and AI integration work. My focus was the processing workflow: OCR and Mistral Vision extraction, the review step that keeps uncertain values out of SAP, and the SAP Business One Purchase Receipt sync path. I clarified requirements directly with the client and iterated on extraction output against real invoices.
 
-## Processing volume
+## Development data, current volume and tested capacity
 
-- In production use at roughly 50–60 invoices per day.
-- Built and tested against roughly 2,000 printed and scanned invoices, with headroom tested to about 200 documents per day.
+These are three different numbers and should not be read as the same thing:
+
+- **Development dataset:** roughly 2,000 printed and scanned invoices used to build and tune the pipeline.
+- **Current production volume:** roughly 50-60 documents per day.
+- **Tested headroom:** around 200 documents per day, measured during testing - a tested capacity, not current throughput.

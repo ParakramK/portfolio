@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { SITE, SKILL_GROUPS } from "@/site.config";
+import { SITE, SKILL_GROUPS, EDUCATION } from "@/site.config";
 
 const groups = SKILL_GROUPS.filter((group) => group.visible !== false);
 ---
@@ -24,6 +24,20 @@ const groups = SKILL_GROUPS.filter((group) => group.visible !== false);
     <div class="prose prose-sm sm:prose-base mt-8 max-w-xl">
       {SITE.bio.map((paragraph) => (
         <p>{paragraph}</p>
+      ))}
+    </div>
+
+    <div class="mt-10">
+      <div class="border-line mb-2 border-b pb-2">
+        <h2 class="font-mono text-xs tracking-[0.2em] uppercase">Education</h2>
+      </div>
+      {EDUCATION.map((entry) => (
+        <div class="py-4">
+          <p class="font-display text-ink text-lg">{entry.degree}</p>
+          <p class="text-ink-soft mt-1 font-mono text-xs">
+            {entry.institution} · {entry.status}
+          </p>
+        </div>
       ))}
     </div>
 
