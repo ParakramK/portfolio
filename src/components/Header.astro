@@ -1,0 +1,63 @@
+---
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import { SITE, NAV_LINKS } from '@/site.config';
+
+const currentPath = Astro.url.pathname;
+const links = NAV_LINKS.filter((link) => link.visible !== false);
+const showBlog = SITE.blogUrl.length > 0;
+---
+
+<header class="border-line border-b">
+  <div class="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-4">
+    <a href="/" class="font-display text-ink text-lg font-medium">
+      {SITE.displayName}
+    </a>
+
+    <nav class="flex items-center gap-5" aria-label="Primary">
+      {
+        links.map((link) =>
+          link.external ? (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-soft hover:text-ink hidden font-mono text-xs tracking-wide uppercase sm:inline"
+            >
+              {link.label} ↗
+            </a>
+          ) : (
+            <a
+              href={link.href}
+              aria-current={
+                currentPath === link.href || currentPath.startsWith(`${link.href}/`)
+                  ? 'page'
+                  : undefined
+              }
+              class:list={[
+                'font-mono text-xs tracking-wide uppercase',
+                currentPath === link.href || currentPath.startsWith(`${link.href}/`)
+                  ? 'text-ink'
+                  : 'text-ink-soft hover:text-ink',
+              ]}
+            >
+              {link.label}
+            </a>
+          ),
+        )
+      }
+      {
+        showBlog && (
+          <a
+            href={SITE.blogUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink-soft hover:text-ink hidden font-mono text-xs tracking-wide uppercase sm:inline"
+          >
+            Blog ↗
+          </a>
+        )
+      }
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

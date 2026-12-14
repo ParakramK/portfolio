@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '@/utils/formatDate';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const { title, summary, date, category } = entry.data;
+
+const stamp = formatDate(date, 'compact');
+const kind = category === 'professional' ? 'Professional work' : 'Independent';
+---
+
+<a href={`/projects/${entry.id}`} class="group border-line block border-b py-5">
+  <span class="text-ink-soft font-mono text-xs">{stamp} · {kind}</span>
+  <span class="font-display text-ink mt-1 block text-lg group-hover:underline">
+    {title}
+  </span>
+  <span class="text-ink-soft mt-1 block text-sm">{summary}</span>
+</a>
