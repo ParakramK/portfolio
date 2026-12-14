@@ -3,3 +3,7 @@ packages:
 
 allowBuilds:
   esbuild: true
+
+overrides:
+  # astro2tsx pins @emnapi/core 1.11.3; its peer must not resolve to Astro's 2.x beta runtime.
+  '@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime': 1.11.3
